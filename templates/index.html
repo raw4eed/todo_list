@@ -7,7 +7,49 @@
 
 
 {% block body %}
+<!--task table-->
 <div class="content">
-    
+    <h1>Task Manager</h1>
+    <table>
+        <tr>
+            <th>N</th>
+            <th>Task</th>
+            <th>Date</th>
+            <th></th>
+        </tr>
+        {% for task in tasks %}
+        <tr>
+            <td>{{ task.id }}</td>
+            <td>{{ task.cont }}</td>
+            <td>{{ task.date.date() }}</td>
+            <td>
+                <input type="checkbox" onclick="selectTask(this, {{ task.id }}, '{{ task.cont }}', {{ task.task_done }})">
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
 </div>
+<!--task panel for editing-->
+<divc class="task_panel">
+    <br>
+    <p>Selected task: <span id="panel_task_cont"></span></p>
+    <input id="panel_task_id">
+    <button onclick="markDone()">Mark done</button>
+    <button onclick="editTask()">Edit task</button>
+    <button onclick="deleteTask()">Delete task</button>
+</div>
+
+<script>
+<!--add select checked-->
+
+function markDone(){
+
+}
+function editTask(){
+
+}
+function deleteTask(){
+
+}
+</script>
 {% endblock %}
